@@ -32,7 +32,7 @@ spec:
   containers:
     - name: busybox
       image: busybox
-      command: [ "sh", "-c", "echo 'Hola desde PV' > /data/hola.txt && sleep 3600" ]
+      command: [ "sh", "-c", "echo 'Hola desde PV' >> /data/hola.txt && sleep 3600" ]
       volumeMounts:
         - mountPath: "/data"
           name: volumen-pv
