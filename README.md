@@ -4,7 +4,7 @@
 
 ## Propósito
 
-El objetivo es proporcionar una serie de prácticas guiadas y autocontenidas para introducir a los estudiantes en el mundo de la contenerización utilizando Docker, Docker Compose y Kubernetes (k8s), desde los conceptos más básicos hasta técnicas más avanzadas.
+El objetivo es proporcionar una serie de prácticas guiadas y autocontenidas para introducir a los estudiantes en el mundo de la contenerización utilizando Docker, Docker Compose y Kubernetes (k8s), desde los conceptos más básicos hasta técnicas más avanzadas. Además, se incluye una introducción a CI/CD que se ejecuta completamente en local.
 
 ## Prerrequisitos
 
@@ -22,8 +22,12 @@ Antes de comenzar, asegúrate de tener instaladas las siguientes herramientas en
 3.  Dentro de esa carpeta, encontrarás un `README.md` que funciona como un índice detallado de todas las prácticas disponibles.
 4.  Navega al directorio `k8s-practices`
 5.  Dentro de esa carpeta, encontrarás un `README.md` que funciona como un índice detallado de todas las prácticas disponibles.
+6.  Navega al directorio `cicd-practices` para las prácticas introductorias de CI/CD local.
 
 **[Haz clic aquí para comenzar con las prácticas de docker](./docker-practices/README.md)**
 
 
 **[Haz clic aquí para comenzar con las prácticas de k8s](./k8s-practices/README.md)**
+
+
+**[Haz clic aquí para comenzar con las prácticas de CI/CD](./cicd-practices/README.md)**

@@ -1,0 +1,59 @@
+#!/bin/bash
+#
+# Hook de Git que actua como pipeline de CI/CD.
+# Se ejecuta automaticamente despues de cada 'git push' al repositorio bare.
+#
+# Etapas:
+#   1. Checkout del codigo recibido a un directorio temporal.
+#   2. Build de la imagen Docker.
+#   3. Ejecucion de tests unitarios DENTRO de la imagen recien construida.
+#   4. Despliegue: si los tests pasan, reemplaza el contenedor en ejecucion.
+#
+# Si cualquier etapa falla, 'set -e' aborta el pipeline y el contenedor
+# anterior sigue corriendo intacto (rollback automatico por inaccion).
+
+set -e
+
+REPO_DIR="$PWD"
+WORK_DIR=$(mktemp -d)
+IMAGE_NAME="mi-app:latest"
+CONTAINER_NAME="mi-app"
+PORT=8080
+
+cleanup() {
+    rm -rf "$WORK_DIR"
+}
+trap cleanup EXIT
+
+echo ""
+echo "=========================================="
+echo "  Pipeline CI/CD - Iniciando"
+echo "=========================================="
+
+# ---------- Etapa 1: Checkout ----------
+echo ""
+echo "[1/4] Obteniendo el codigo del repositorio..."
+git --git-dir="$REPO_DIR" archive HEAD | tar -x -C "$WORK_DIR"
+cd "$WORK_DIR/app"
+
+# ---------- Etapa 2: Build ----------
+echo ""
+echo "[2/4] Construyendo la imagen Docker..."
+docker build -t "$IMAGE_NAME" .
+
+# ---------- Etapa 3: Tests ----------
+echo ""
+echo "[3/4] Ejecutando tests unitarios..."
+docker run --rm "$IMAGE_NAME" pytest -v
+
+# ---------- Etapa 4: Deploy ----------
+echo ""
+echo "[4/4] Desplegando nueva version..."
+docker rm -f "$CONTAINER_NAME" 2>/dev/null || true
+docker run -d --name "$CONTAINER_NAME" -p "$PORT:5000" "$IMAGE_NAME"
+
+echo ""
+echo "=========================================="
+echo "  Pipeline completado con exito"
+echo "  App disponible en: http://localhost:$PORT"
+echo "=========================================="
