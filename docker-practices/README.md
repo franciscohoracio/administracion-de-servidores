@@ -15,3 +15,7 @@ Se recomienda seguir las prácticas en orden para una curva de aprendizaje progr
 | 7 | **WordPress Persistente** | Usar volúmenes en Compose para guardar los datos de forma segura. | Volúmenes nombrados, `docker compose down -v`. | [7-WordPress-Persistente](./7-WordPress-Persistente/) |
 | 8 | **Builds Multi-Etapa** | Optimizar imágenes para producción, haciéndolas más pequeñas y seguras. | `Multi-stage builds`, `COPY --from`. | [8-MultiStage](./8-MultiStage/) |
 | 9 | **Estabilidad y Recursos** | Controlar el consumo de RAM/CPU y configurar autocurado. | `limits`, `healthcheck`, `restart: always`. | [9-Estabilidad-y-Recursos](./9-Estabilidad-y-Recursos/) |
+| 10 | **Redes Personalizadas** | Comunicar contenedores entre sí por nombre y aislarlos por red. | `docker network`, DNS interno, redes bridge. | [10-Redes-Personalizadas](./10-Redes-Personalizadas/) |
+| 11 | **Variables y Argumentos** | Parametrizar imágenes al construirlas y al ejecutarlas. | `ARG`, `ENV`, `--build-arg`, `-e`. | [11-Variables-y-Argumentos](./11-Variables-y-Argumentos/) |
+| 12 | **Automatización con Makefile** | Agrupar comandos repetitivos de Docker en tareas reutilizables. | `Makefile`, targets, variables, `make`. | [12-Makefile](./12-Makefile/) |
+| 13 | **Publicación y CI/CD** | Publicar imágenes en un registry y automatizarlo con GitHub Actions. | `ghcr.io`, `docker push`, tags, GitHub Actions. | [13-Publicacion-y-CICD](./13-Publicacion-y-CICD/) |

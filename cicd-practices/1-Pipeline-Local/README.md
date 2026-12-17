@@ -93,7 +93,7 @@ git clone ~/cicd-repo.git mi-app
 cd mi-app
 
 # Copia el codigo de la app desde la practica (ajusta la ruta si es necesario)
-cp -r ~/DevOps/adminserv-Ene-Jun-2026/cicd-practices/1-Pipeline-Local/app .
+cp -r ~/DevOps/administracion-de-servidores/cicd-practices/1-Pipeline-Local/app .
 
 git add .
 git commit -m "Version inicial de la app"
